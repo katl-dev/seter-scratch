@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Writes seter's check report: status must agree with the exit status (0 pass, 1 fail).
+failures=()
+for f in *.sh scripts/check; do
+  [ -e "$f" ] || continue
+  bash -n "$f" >&2 || failures+=("$f")
+done
+if [ ${#failures[@]} -eq 0 ]; then
+  jq -n '{status: "pass", summary: "all scripts parse", failures: [], omitted: 0}'
+else
+  printf '%s\n' "${failures[@]}" | jq -Rn '{status: "fail", summary: "scripts do not parse", failures: [inputs | {name: ., message: "bash -n failed"}], omitted: 0}'
+  exit 1
+fi

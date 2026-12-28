@@ -1,0 +1,27 @@
+[environment]
+shell = "default"
+systems = ["x86_64-linux"]
+
+[commands]
+check = ["scripts/check"]
+timeout = "5m"
+
+[labels]
+task = ["task"]
+design = ["design"]
+spike = ["spike"]
+bug = ["bug"]
+area_prefix = "area: "
+
+[priority]
+field = "Priority"
+options = ["p0", "p1", "p2", "p3"]
+found_work = "p2"
+
+[agents]
+guidance = "AGENTS.md"
+
+[paths]
+documentation = ["**/*.md"]
+code = ["scripts/**", "*.sh"]
+tests = ["tests/**"]
